@@ -1,22 +1,48 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* Admin dashboard palette — Noir & Gold (dark luxury) */
+:root {
+  --admin-bg-page: #0d0d0d;
+  --admin-bg-header: #141414;
+  --admin-bg-input: rgba(201, 168, 76, 0.08);
+  --admin-border: rgba(201, 168, 76, 0.22);
+  --admin-border-strong: rgba(201, 168, 76, 0.42);
+  --admin-text-primary: #f5efdc;
+  --admin-text-secondary: #e6dcc0;
+  --admin-text-muted: #a89877;
+  --admin-text-heading: #f0d78c;
+  --admin-accent: #c9a84c;
+  --admin-accent-dark: #a5862f;
+  --admin-success-text: #7dd3a8;
+  --admin-danger-text: #f26d6d;
+  --admin-warning-text: #f0b53a;
+  --admin-info-text: #f0d78c;
+}
+
+.dark {
+  --admin-bg-page: #0a0a0a;
+  --admin-bg-header: #121212;
+  --admin-bg-input: rgba(201, 168, 76, 0.10);
+  --admin-border: rgba(201, 168, 76, 0.24);
+  --admin-border-strong: rgba(201, 168, 76, 0.45);
+  --admin-text-primary: #f5efdc;
+  --admin-text-secondary: #e6dcc0;
+  --admin-text-muted: #b0a17f;
+  --admin-text-heading: #f0d78c;
+  --admin-accent: #d4b459;
+  --admin-accent-dark: #b8983c;
+  --admin-success-text: #86e0b2;
+  --admin-danger-text: #ff7a7a;
+  --admin-warning-text: #f4bf4a;
+  --admin-info-text: #f0d78c;
+}
+
 /*
  * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
@@ -152,4 +178,1048 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+/* ─────────── Admin dashboard design tokens (spacing / sizing) ───────────
+ * Shared tokens so every dashboard page uses the same rhythm, padding, and
+ * control heights. Update here to shift the whole surface at once.
+ */
+:root {
+  --admin-space-xs: 0.25rem;   /* 4  */
+  --admin-space-sm: 0.5rem;    /* 8  */
+  --admin-space-md: 0.5rem;    /* 8  */
+  --admin-space-lg: 0.75rem;   /* 12 */
+  --admin-space-xl: 1rem;      /* 16 */
+  --admin-gap-tight: 0.375rem;
+  --admin-gap-default: 0.5rem;
+  --admin-control-h: 2rem;     /* h-8  — buttons, chips */
+  --admin-control-h-sm: 1.75rem;
+  --admin-toolbar-h: 3rem;
+  --admin-radius: 0.75rem;
+}
+
+@utility admin-page {
+  /* Uniform page shell for every /dashboard/* route. Keeps padding tight on
+   * mobile, roomier on wide viewports; establishes a consistent vertical
+   * rhythm without pages inventing their own margins. */
+  min-height: 100vh;
+  background-color: var(--admin-bg-page);
+  color: var(--admin-text-primary);
+  padding: var(--admin-space-md) var(--admin-space-md) var(--admin-space-xl);
+
+  @media (min-width: 768px) {
+    padding: var(--admin-space-lg) var(--admin-space-lg) var(--admin-space-xl);
+  }
+}
+
+@utility admin-page-body {
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--admin-space-md);
+  width: 100%;
+}
+
+@utility admin-toolbar-sticky {
+  /* Anchors a page's action bar under the global admin header so it stays
+   * reachable while scrolling long tables/grids. */
+  position: sticky;
+  top: 4rem; /* AdminHeader h-16 */
+  z-index: 20;
+  background-color: color-mix(in oklab, var(--admin-bg-page) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--admin-border);
+  padding-block: var(--admin-space-sm);
+  margin-inline: calc(-1 * var(--admin-space-md));
+  padding-inline: var(--admin-space-md);
+
+  @media (min-width: 768px) {
+    margin-inline: calc(-1 * var(--admin-space-lg));
+    padding-inline: var(--admin-space-lg);
+  }
+}
+
+@utility h-control {
+  height: var(--admin-control-h);
+}
+
+@utility gap-admin {
+  gap: var(--admin-gap-default);
+}
+
+/* ─────────── Admin dashboard button interaction states ─────────── */
+@utility admin-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md font-medium cursor-pointer transition-all duration-150;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1;
+  @apply disabled:opacity-55 disabled:cursor-not-allowed disabled:saturate-50;
+  @apply active:scale-[0.98];
+}
+
+@utility admin-btn-primary {
+  @apply admin-btn;
+  background: linear-gradient(135deg, var(--admin-accent) 0%, var(--admin-accent-dark) 100%);
+  color: #0d0d0d;
+  border: 1px solid color-mix(in oklab, var(--admin-accent) 60%, transparent);
+  box-shadow: 0 1px 0 color-mix(in oklab, #ffffff 15%, transparent) inset,
+              0 4px 12px color-mix(in oklab, var(--admin-accent) 25%, transparent);
+
+  &:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 1px 0 color-mix(in oklab, #ffffff 20%, transparent) inset,
+                0 6px 18px color-mix(in oklab, var(--admin-accent) 40%, transparent);
+  }
+
+  &:active {
+    filter: brightness(0.95);
+  }
+}
+
+@utility admin-btn-danger {
+  @apply admin-btn;
+  background: var(--admin-danger-text);
+  color: var(--admin-bg-header);
+  border: 1px solid transparent;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:active {
+    filter: brightness(0.95);
+  }
+}
+
+@utility admin-btn-ghost {
+  @apply admin-btn;
+  background: transparent;
+  color: var(--admin-text-primary);
+  border: 1px solid var(--admin-border);
+
+  &:hover {
+    background: var(--admin-bg-input);
+    border-color: var(--admin-border-strong);
+  }
+
+  &:active {
+    background: var(--admin-border);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+@utility admin-btn-soft {
+  @apply admin-btn;
+  background: color-mix(in oklab, var(--admin-accent) 12%, transparent);
+  color: var(--admin-accent);
+  border: 1px solid color-mix(in oklab, var(--admin-accent) 30%, transparent);
+
+  &:hover {
+    background: color-mix(in oklab, var(--admin-accent) 20%, transparent);
+    border-color: color-mix(in oklab, var(--admin-accent) 45%, transparent);
+  }
+
+  &:active {
+    background: color-mix(in oklab, var(--admin-accent) 25%, transparent);
+  }
+}
+
+@utility admin-btn-success {
+  @apply admin-btn;
+  background: color-mix(in oklab, var(--admin-success-text) 12%, transparent);
+  color: var(--admin-success-text);
+  border: 1px solid color-mix(in oklab, var(--admin-success-text) 30%, transparent);
+
+  &:hover {
+    background: color-mix(in oklab, var(--admin-success-text) 20%, transparent);
+    border-color: color-mix(in oklab, var(--admin-success-text) 45%, transparent);
+  }
+
+  &:active {
+    background: color-mix(in oklab, var(--admin-success-text) 25%, transparent);
+  }
+}
+
+
+
+/* ─────────── تنبيهات بصرية لألوان المراحل ─────────── */
+@keyframes stage-pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--stage-color, #3b82f6) 55%, transparent),
+                inset 0 0 0 0 color-mix(in oklab, var(--stage-color, #3b82f6) 0%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 14px 2px color-mix(in oklab, var(--stage-color, #3b82f6) 55%, transparent),
+                inset 0 0 12px 0 color-mix(in oklab, var(--stage-color, #3b82f6) 18%, transparent);
+  }
+}
+
+@keyframes stage-pulse-critical {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--stage-color, #f59e0b) 70%, transparent),
+                inset 0 0 0 0 transparent;
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 22px 4px color-mix(in oklab, var(--stage-color, #f59e0b) 80%, transparent),
+                inset 0 0 16px 0 color-mix(in oklab, var(--stage-color, #f59e0b) 25%, transparent);
+    filter: brightness(1.12);
+  }
+}
+
+.stage-alert {
+  animation: stage-pulse-glow 2.4s ease-in-out infinite;
+  will-change: box-shadow;
+}
+
+.stage-alert--critical {
+  animation: stage-pulse-critical 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-alert,
+  .stage-alert--critical {
+    animation: none;
+  }
+}
+
+/* ─────────── نظام أحجام النصوص الموحّد ─────────── */
+/* مصدر واحد للحقيقة: متغيرات CSS تُستخدم من طرف Tailwind utilities
+   ومن قِبل أي كلاس بكسل قديم موجود في الكود. تتقلّص بلطف على الجوال
+   وتكبر تلقائياً على الشاشات الأوسع عبر clamp(). */
+:root {
+  /* الأحجام (px equivalents at 1rem = 16px): 2xs≈11-12, xs≈12-13, sm≈13-14,
+     md≈14-15, lg≈15-16, xl≈16-17, 2xl≈18-20 — مقاسات واضحة للداشبورد
+     خصوصاً على الشاشات الصغيرة حيث تُرفع الحد الأدنى للقراءة المريحة. */
+  --fs-2xs: clamp(0.6875rem,  0.66rem + 0.12vw, 0.75rem);    /* 11 → 12 */
+  --fs-xs:  clamp(0.75rem,    0.72rem + 0.15vw, 0.8125rem);  /* 12 → 13 */
+  --fs-sm:  clamp(0.8125rem,  0.78rem + 0.18vw, 0.875rem);    /* 13 → 14 */
+  --fs-md:  clamp(0.875rem,   0.84rem + 0.22vw, 0.9375rem);  /* 14 → 15 */
+  --fs-lg:  clamp(0.9375rem,  0.90rem + 0.25vw, 1rem);       /* 15 → 16 */
+  --fs-xl:  clamp(1rem,       0.96rem + 0.28vw, 1.0625rem);  /* 16 → 17 */
+  --fs-2xl: clamp(1.125rem,   1.06rem + 0.35vw, 1.25rem);    /* 18 → 20 */
+
+  --lh-tight: 1.2;
+  --lh-snug:  1.35;
+  --lh-normal: 1.5;
+}
+
+/* Tailwind v4 utilities مبنية على المتغيرات — نفس القيمة لجميع الثيمات وكل الأجهزة */
+@utility text-fs-2xs { font-size: var(--fs-2xs); line-height: var(--lh-tight); }
+@utility text-fs-xs  { font-size: var(--fs-xs);  line-height: var(--lh-snug); }
+@utility text-fs-sm  { font-size: var(--fs-sm);  line-height: var(--lh-snug); }
+@utility text-fs-md  { font-size: var(--fs-md);  line-height: var(--lh-normal); }
+@utility text-fs-lg  { font-size: var(--fs-lg);  line-height: var(--lh-normal); }
+@utility text-fs-xl  { font-size: var(--fs-xl);  line-height: var(--lh-snug); }
+@utility text-fs-2xl { font-size: var(--fs-2xl); line-height: var(--lh-tight); }
+
+/* توافق رجعي: أي كلاس أحجام قديم (text-[8px]… text-sm) يُعاد توجيهه للنظام
+   الجديد بمقاييس أدق حتى لا تتضخم النصوص. */
+.text-\[8px\]      { font-size: var(--fs-2xs) !important; line-height: var(--lh-snug)  !important; }
+.text-\[9px\]      { font-size: var(--fs-2xs) !important; line-height: var(--lh-snug)  !important; }
+.text-\[10px\],
+.text-\[11px\],
+.text-\[11\.5px\]  { font-size: var(--fs-xs)  !important; line-height: var(--lh-snug)  !important; }
+.text-\[12px\],
+.text-\[13px\],
+.text-xs           { font-size: var(--fs-sm)  !important; line-height: var(--lh-snug)  !important; }
+.text-\[14px\],
+.text-\[15px\],
+.text-sm           { font-size: var(--fs-md)  !important; line-height: var(--lh-normal) !important; }
+.text-\[16px\],
+.text-base         { font-size: var(--fs-lg)  !important; line-height: var(--lh-normal) !important; }
+
+
+/* ─────────── ضبط padding / gap للـ cards والـ sidebar على الجوال ───────────
+   نرفع فقط أضيق القياسات (0.5 / 1 / 1.5) لضمان لمسة وقراءة مريحتين على الشاشات
+   الصغيرة، بدون توسيع الفراغات الأكبر (2 / 3 / 4) حتى لا يتضخم التخطيط.
+   القواعد مقصورة على sidebar وأي بطاقة تحمل السمة data-admin-card. */
+[data-admin-card],
+[data-slot="sidebar-inner"],
+[data-slot="sidebar-content"] {
+  --pad-tight: 0.375rem;   /* بديل 0.5 = 2px → 6px */
+  --pad-snug:  0.5rem;     /* بديل 1   = 4px → 8px */
+  --pad-cozy:  0.625rem;   /* بديل 1.5 = 6px → 10px */
+  --gap-tight: 0.375rem;
+  --gap-snug:  0.5rem;
+}
+
+@media (max-width: 640px) {
+  /* padding التطبيقي داخل بطاقات الأدمن والشريط الجانبي */
+  [data-admin-card] .p-0\.5,
+  [data-slot="sidebar-inner"] .p-0\.5   { padding: var(--pad-tight) !important; }
+  [data-admin-card] .px-1,
+  [data-slot="sidebar-inner"] .px-1     { padding-inline: var(--pad-snug) !important; }
+  [data-admin-card] .py-0\.5,
+  [data-slot="sidebar-inner"] .py-0\.5  { padding-block: 0.3125rem !important; }
+  [data-admin-card] .px-1\.5,
+  [data-slot="sidebar-inner"] .px-1\.5  { padding-inline: var(--pad-cozy) !important; }
+  [data-admin-card] .py-1,
+  [data-slot="sidebar-inner"] .py-1     { padding-block: var(--pad-snug) !important; }
+  [data-admin-card] .px-2,
+  [data-slot="sidebar-inner"] .px-2     { padding-inline: 0.625rem !important; }
+
+  /* gaps: نرفع الأضيق فقط، الأوسع يبقى كما هو */
+  [data-admin-card] .gap-0\.5,
+  [data-slot="sidebar-inner"] .gap-0\.5 { gap: var(--gap-tight) !important; }
+  [data-admin-card] .gap-1,
+  [data-slot="sidebar-inner"] .gap-1    { gap: var(--gap-snug) !important; }
+  [data-admin-card] .gap-1\.5,
+  [data-slot="sidebar-inner"] .gap-1\.5 { gap: 0.5625rem !important; }
+}
+
+/* ─────────── ارتفاع/تباعد الأزرار داخل البطاقات والشريط الجانبي ───────────
+   على الجوال نضمن هدف لمس ≥ 40px مع تباعد أعمودي مريح، بدون تضخيم على الشاشات الأوسع. */
+@media (max-width: 640px) {
+  [data-admin-card] button,
+  [data-admin-card] [role="button"],
+  [data-admin-card] a[role="button"],
+  [data-slot="sidebar-inner"] button,
+  [data-slot="sidebar-inner"] [role="button"],
+  [data-slot="sidebar-menu-button"],
+  [data-slot="sidebar-menu-sub-button"] {
+    min-height: 40px;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    line-height: 1.2;
+  }
+
+  /* الأزرار الصغيرة (h-7/h-8) داخل هذه الحاويات تُرفع لهدف لمس آمن */
+  [data-admin-card] .h-7,
+  [data-admin-card] .h-8,
+  [data-slot="sidebar-inner"] .h-7,
+  [data-slot="sidebar-inner"] .h-8 {
+    height: 40px !important;
+  }
+
+  /* أيقونات مربّعة (زر إظهار/إخفاء، إغلاق) */
+  [data-admin-card] button.h-9.w-9,
+  [data-slot="sidebar-inner"] button.h-9.w-9 { height: 40px !important; width: 40px !important; }
+
+  /* صفوف الأزرار: تباعد أعمودي وأفقي مريح للأصابع */
+  [data-admin-card] .flex.flex-wrap,
+  [data-slot="sidebar-inner"] .flex.flex-wrap { row-gap: 0.5rem; column-gap: 0.5rem; }
+
+  /* عناصر قائمة الشريط الجانبي تحصل على مسافة رأسية أكبر بين البنود */
+  [data-slot="sidebar-menu"] > li + li,
+  [data-slot="sidebar-menu-sub"] > li + li { margin-top: 0.25rem; }
+}
+
+
+
+
+
+/* ============================================================
+   A11y: focus-visible موحّد لكل العناصر التفاعلية
+   حلقة مزدوجة (لون + تباين) تضمن تباين آمن على أي خلفية
+   ============================================================ */
+:root  {
+  --focus-ring: #1d4ed8;
+  --focus-ring-contrast: #ffffff;
+  --focus-ring-soft: rgba(29, 78, 216, 0.30);
+}
+.dark  {
+  --focus-ring: #bae6fd;
+  --focus-ring-contrast: #0b1220;
+  --focus-ring-soft: rgba(186, 230, 253, 0.32);
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="menuitem"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--focus-ring) !important;
+  outline-offset: 1px !important;
+  box-shadow:
+    0 0 0 1px var(--focus-ring-contrast),
+    0 0 0 4px var(--focus-ring-soft) !important;
+  border-radius: 6px;
+}
+
+/* حيّد ringات مكتبات (Radix/shadcn) لمنع حلقتين متراكبتين */
+button:focus-visible,
+[role="button"]:focus-visible {
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+/* Hover موحّد للأزرار التفاعلية داخل الداشبورد — بدون تغيير مقاس */
+button:not(:disabled):hover,
+[role="button"]:not([aria-disabled="true"]):hover {
+  filter: brightness(1.08) saturate(1.05);
+}
+
+/* ============================================================
+   Loading skeleton — لا يغيّر أبعاد العنصر
+   data-loading="true" لأي حاوية بأبعاد ثابتة، أو .skel* للعناوين والأسطر
+   ============================================================ */
+@keyframes dash-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+[data-loading="true"],
+.skel {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+  user-select: none;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, currentColor 6%, transparent) 0%,
+    color-mix(in oklab, currentColor 16%, transparent) 50%,
+    color-mix(in oklab, currentColor 6%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: dash-shimmer 1.4s ease-in-out infinite;
+  border-radius: inherit;
+}
+[data-loading="true"] > * { visibility: hidden; }
+
+/* هياكل ثابتة الأبعاد للنصوص والصور — تحافظ على تدفّق الصفحة */
+.skel { display: inline-block; min-width: 2rem; border-radius: 0.375rem; }
+.skel-title { display: block; height: 1.25rem; width: 60%; border-radius: 0.5rem; }
+.skel-line  { display: block; height: 0.875rem; width: 100%; border-radius: 0.375rem; margin-block: 0.35rem; }
+.skel-line.short { width: 45%; }
+.skel-block { display: block; width: 100%; height: 100%; border-radius: inherit; }
+
+@keyframes skeleton-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 0.9; }
+}
+.skeleton-fade-in {
+  animation: skeleton-fade-in 180ms ease-out both;
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-fade-in { animation: none; opacity: 0.9; }
+}
+
+/* احترام Reduced Motion — يوقف الشيمر وتأثيرات hover والحركة الخلفية */
+@media (prefers-reduced-motion: reduce) {
+  [data-loading="true"], .skel {
+    animation: none !important;
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, currentColor 12%, transparent),
+      color-mix(in oklab, currentColor 12%, transparent)
+    ) !important;
+  }
+  button, [role="button"], a { transition: none !important; }
+  button:not(:disabled):hover,
+  [role="button"]:not([aria-disabled="true"]):hover {
+    filter: none !important;
+  }
+}
+
+
+/* روابط قابلة للقراءة على أرضية فاتحة وداكنة */
+:root { --admin-link: #2563eb; }   /* blue-600 على الفاتح */
+.dark { --admin-link: #93c5fd; }   /* blue-300 على الداكن */
+
+/* ============================================================
+   ✨ Dynamic App-like Layer (visual only — no logic changes)
+   خلفيات متحركة، زجاجية، ظلال ناعمة، وحركات دخول للبطاقات.
+   ============================================================ */
+
+/* خلفية الصفحة: تدرّج حيوي ناعم يعطي إحساس تطبيق حديث */
+:root {
+  --app-grad-1: #eef2ff;
+  --app-grad-2: #f0f9ff;
+  --app-grad-3: #faf5ff;
+  --app-card-bg: rgba(255, 255, 255, 0.72);
+  --app-card-border: rgba(15, 23, 42, 0.08);
+  --app-card-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.10), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
+  --app-card-shadow-hover: 0 18px 40px -18px rgba(15, 23, 42, 0.22), 0 6px 14px -8px rgba(15, 23, 42, 0.10);
+}
+.dark {
+  --app-grad-1: #05091a;
+  --app-grad-2: #0a1226;
+  --app-grad-3: #10082a;
+  --app-card-bg: rgba(15, 22, 41, 0.55);
+  --app-card-border: rgba(255, 255, 255, 0.08);
+  --app-card-shadow: 0 4px 18px -8px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --app-card-shadow-hover: 0 22px 46px -20px rgba(0, 0, 0, 0.75), 0 8px 18px -10px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes app-bg-drift {
+  0%   { background-position: 0% 0%,   100% 0%,   50% 100%; }
+  50%  { background-position: 100% 50%, 0% 100%,  100% 0%;  }
+  100% { background-position: 0% 0%,   100% 0%,   50% 100%; }
+}
+
+body {
+  background:
+    radial-gradient(1200px 800px at 0% 0%,   color-mix(in oklab, var(--app-grad-1) 90%, transparent), transparent 60%),
+    radial-gradient(1000px 700px at 100% 0%, color-mix(in oklab, var(--app-grad-2) 80%, transparent), transparent 55%),
+    radial-gradient(1400px 900px at 50% 100%, color-mix(in oklab, var(--app-grad-3) 75%, transparent), transparent 60%),
+    var(--admin-bg-page);
+  background-size: 200% 200%, 200% 200%, 200% 200%, auto;
+  animation: app-bg-drift 28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+}
+
+/* بطاقات زجاجية بحواف ناعمة + رفع لطيف عند الـ hover */
+[data-admin-card] {
+  background: var(--app-card-bg) !important;
+  backdrop-filter: saturate(1.15) blur(14px);
+  -webkit-backdrop-filter: saturate(1.15) blur(14px);
+  border: 1px solid var(--app-card-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--app-card-shadow);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms ease;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  [data-admin-card]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--app-card-shadow-hover);
+    border-color: color-mix(in oklab, var(--admin-accent) 35%, var(--app-card-border)) !important;
+  }
+}
+
+/* حركة دخول لطيفة للبطاقات */
+@keyframes app-card-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+[data-admin-card] {
+  animation: app-card-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* نبضة انتباه لبطاقة رمز OTP عند تسجيله */
+@keyframes otp-attention-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 3px color-mix(in oklab, #f59e0b 18%, transparent),
+                0 4px 14px -4px rgba(245, 158, 11, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, #f59e0b 30%, transparent),
+                0 6px 22px -4px rgba(245, 158, 11, 0.75);
+  }
+}
+.otp-pulse {
+  animation: otp-attention-pulse 1.8s ease-in-out infinite;
+}
+@keyframes otp-attention-pulse-purple {
+  0%, 100% {
+    box-shadow: 0 0 0 3px color-mix(in oklab, #a855f7 18%, transparent),
+                0 4px 14px -4px rgba(168, 85, 247, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, #a855f7 32%, transparent),
+                0 6px 22px -4px rgba(168, 85, 247, 0.8);
+  }
+}
+.otp-pulse-purple {
+  animation: otp-attention-pulse-purple 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .otp-pulse, .otp-pulse-purple { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-admin-card] { animation: none; }
+  /* عطّل كل الحركات/الانتقالات لطبقة App-like مع الإبقاء على تغيّر الألوان */
+  body,
+  [data-admin-card],
+  [data-admin-card] *,
+  [data-slot="sidebar-inner"],
+  [data-slot="sidebar-inner"] *,
+  [data-slot="sidebar-menu-button"],
+  [data-slot="sidebar-menu-sub-button"] {
+    animation: none !important;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, box-shadow 120ms ease !important;
+    transform: none !important;
+  }
+}
+
+
+/* الشريط الجانبي: زجاجية خفيفة وحدود ناعمة */
+[data-slot="sidebar-inner"] {
+  background: color-mix(in oklab, var(--admin-bg-header) 78%, transparent) !important;
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border-inline-end: 1px solid var(--app-card-border);
+}
+
+/* بنود قائمة الشريط الجانبي: تفاعل ناعم كتطبيق */
+[data-slot="sidebar-menu-button"],
+[data-slot="sidebar-menu-sub-button"] {
+  border-radius: 12px !important;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+[data-slot="sidebar-menu-button"]:hover,
+[data-slot="sidebar-menu-sub-button"]:hover {
+  background-color: color-mix(in oklab, var(--admin-accent) 12%, transparent) !important;
+  transform: translateX(-2px); /* RTL: يحرّك يمين بلطف */
+}
+[data-slot="sidebar-menu-button"][data-active="true"] {
+  background: linear-gradient(135deg,
+    color-mix(in oklab, var(--admin-accent) 22%, transparent),
+    color-mix(in oklab, var(--admin-accent) 8%, transparent)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--admin-accent) 35%, transparent);
+}
+
+/* الأزرار: تفاعل تطبيقي (Scale-down + shadow lift) */
+[data-admin-card] button,
+[data-slot="sidebar-inner"] button {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms ease,
+              background-color 180ms ease,
+              color 180ms ease,
+              border-color 180ms ease !important;
+}
+[data-admin-card] button:active:not(:disabled),
+[data-slot="sidebar-inner"] button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* الحقول (inputs): مظهر تطبيقي مع إحساس مرتفع */
+[data-admin-card] input:not([type="checkbox"]):not([type="radio"]),
+[data-admin-card] textarea,
+[data-admin-card] select {
+  border-radius: 12px !important;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+[data-admin-card] input:focus,
+[data-admin-card] textarea:focus,
+[data-admin-card] select:focus {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--admin-accent) 18%, transparent);
+}
+
+/* شريط تمرير أنيق بطابع تطبيقي */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--admin-text-muted) 45%, transparent) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--admin-text-muted) 40%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--admin-accent) 60%, transparent);
+  background-clip: padding-box;
+}
+
+/* الروابط والعناوين اللزجة تحصل على زجاجية عند التمرير */
+header[class*="sticky"],
+[data-app-topbar] {
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  background: color-mix(in oklab, var(--admin-bg-header) 72%, transparent) !important;
+  border-bottom: 1px solid var(--app-card-border);
+}
+
+/* حركة selection ناعمة */
+::selection {
+  background: color-mix(in oklab, var(--admin-accent) 35%, transparent);
+  color: var(--admin-text-heading);
+}
+
+
+/* شارات المرحلة تستخدم خلفية صلبة + نص مقروء برمجياً (getReadableTextOn)
+   لضمان WCAG AA في الوضعين الفاتح والداكن — لا حاجة لأي override هنا. */
+
+@keyframes recent-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.06); filter: brightness(1.15); }
+}
+
+@keyframes pulse-loading {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.88; filter: brightness(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="recent-pulse"] { animation: none !important; }
+  [style*="pulse-loading"] { animation: none !important; }
+}
+
+/* ─── Card alert (بطاقة جديدة / إعادة إدخال) ─── */
+@keyframes card-alert-ring {
+  0%   { box-shadow: 0 0 0 0 var(--alert-color, #10b981), 0 0 0 0 var(--alert-color, #10b981); opacity: 1; }
+  70%  { box-shadow: 0 0 0 14px transparent, 0 0 40px 4px var(--alert-color, #10b981); opacity: .6; }
+  100% { box-shadow: 0 0 0 22px transparent, 0 0 0 transparent; opacity: 0; }
+}
+@keyframes card-alert-stripe {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes card-alert-badge {
+  0%,100% { transform: translateY(0) scale(1); }
+  25%     { transform: translateY(-4px) scale(1.06); }
+  50%     { transform: translateY(0) scale(1.02); }
+  75%     { transform: translateY(-2px) scale(1.04); }
+}
+@keyframes pulse-once {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+.animate-pulse-once { animation: pulse-once 1.6s ease-in-out; }
+.animate-card-alert-badge { animation: card-alert-badge 1.2s ease-in-out infinite; }
+
+.card-alert-frame::before {
+  content: "";
+  position: absolute; inset: -2px;
+  border-radius: 14px;
+  padding: 2px;
+  background: conic-gradient(from 0deg, transparent, currentColor, transparent 40%);
+  color: var(--admin-warning-text, #f59e0b);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 2.6s linear infinite;
+  pointer-events: none; opacity: .85; z-index: 5;
+}
+[data-highlight="card-new"].card-alert-frame::before { color: var(--admin-success-text, #10b981); }
+[data-highlight="card-reentry"].card-alert-frame::before { color: var(--admin-warning-text, #f59e0b); }
+[data-highlight="payment"].card-alert-frame::before { color: #f43f5e; animation-duration: 1.2s; }
+
+.card-alert-ring {
+  position: absolute; inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  animation: card-alert-ring 1.6s ease-out infinite;
+  z-index: 4;
+}
+.card-alert-stripe {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  animation: card-alert-stripe 1.8s linear infinite;
+  z-index: 6; pointer-events: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Payment strobe — intense flashing overlay for new payment arrivals */
+@keyframes payment-strobe {
+  0%, 100% { opacity: 0; }
+  20%      { opacity: 0.55; }
+  40%      { opacity: 0.05; }
+  60%      { opacity: 0.55; }
+  80%      { opacity: 0.05; }
+}
+.payment-strobe {
+  position: absolute; inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, #f43f5e 0%, transparent 70%);
+  animation: payment-strobe 0.8s ease-in-out infinite;
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+[data-highlight="payment"] { animation: payment-shake 0.45s ease-in-out 3; }
+
+/* Realtime-new highlight — a soft glow ring on newly arrived registrations. */
+[data-highlight="new"] {
+  animation: new-arrival-pulse 1.6s ease-in-out 4;
+  box-shadow: 0 0 0 2px var(--admin-success-text, #10b981), 0 0 24px color-mix(in oklab, var(--admin-success-text, #10b981) 55%, transparent);
+  border-radius: 12px;
+}
+@keyframes new-arrival-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--admin-success-text, #10b981), 0 0 18px color-mix(in oklab, var(--admin-success-text, #10b981) 45%, transparent); }
+  50%      { box-shadow: 0 0 0 3px var(--admin-success-text, #10b981), 0 0 32px color-mix(in oklab, var(--admin-success-text, #10b981) 70%, transparent); }
+}
+@keyframes payment-shake {
+  0%,100% { transform: translateX(0); }
+  25%     { transform: translateX(-3px); }
+  75%     { transform: translateX(3px); }
+}
+
+/* Recently-updated bump — a brief, gentle blue glow that tells the admin the
+   card just climbed to the top of the list. Lasts ~3.5s (matches liveAlertTtl). */
+[data-highlight="updated"] {
+  animation: updated-bump 3.5s ease-out;
+  border-radius: 12px;
+}
+@keyframes updated-bump {
+  0%   { box-shadow: 0 0 0 2px color-mix(in oklab, var(--admin-info-text, #60a5fa) 85%, transparent), 0 0 26px color-mix(in oklab, var(--admin-info-text, #60a5fa) 60%, transparent); transform: translateY(-2px); }
+  35%  { box-shadow: 0 0 0 2px color-mix(in oklab, var(--admin-info-text, #60a5fa) 60%, transparent), 0 0 18px color-mix(in oklab, var(--admin-info-text, #60a5fa) 35%, transparent); transform: translateY(0); }
+  100% { box-shadow: 0 0 0 0 transparent, 0 0 0 transparent; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-alert-frame::before,
+  .card-alert-ring,
+  .card-alert-stripe,
+  .payment-strobe,
+  [data-highlight="payment"],
+  [data-highlight="new"],
+  [data-highlight="updated"],
+  .animate-pulse-once,
+  .animate-card-alert-badge { animation: none !important; }
+}
+
+/* Keep dashboard updates and alerts fully functional without visual blinking.
+   Colors, badges, Realtime state and sounds remain active; only motion stops. */
+.admin-dashboard-steady [data-admin-card],
+.admin-dashboard-steady [data-highlight],
+.admin-dashboard-steady .card-alert-frame::before,
+.admin-dashboard-steady .card-alert-ring,
+.admin-dashboard-steady .card-alert-stripe,
+.admin-dashboard-steady .payment-strobe,
+.admin-dashboard-steady .stage-alert,
+.admin-dashboard-steady .stage-alert--critical,
+.admin-dashboard-steady .otp-pulse,
+.admin-dashboard-steady .otp-pulse-purple,
+.admin-dashboard-steady .admin-card-flash,
+.admin-dashboard-steady .animate-ping,
+.admin-dashboard-steady .animate-pulse,
+.admin-dashboard-steady .animate-pulse-once,
+.admin-dashboard-steady .animate-card-alert-badge {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* Keep registration placeholders static; background sync must not shimmer or fade the list. */
+.admin-dashboard-steady .skel,
+.admin-dashboard-steady .admin-skeleton,
+.admin-dashboard-steady .skeleton-fade-in {
+  animation: none !important;
+  background-image: none !important;
+  opacity: 1;
+}
+.admin-dashboard-steady .sidebar-loading-bar {
+  display: none;
+}
+.admin-dashboard-steady .animate-bounce {
+  animation: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+   Sensitive-field reveal gate.
+   Anything marked [data-sensitive] is blurred until the admin unlocks the
+   session with ADMIN_REVEAL_TOKEN (html[data-reveal="1"]).
+--------------------------------------------------------------------------- */
+[data-sensitive][data-locked] {
+  filter: blur(6px);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 140ms ease;
+}
+[data-sensitive][data-locked]:hover {
+  filter: blur(4px);
+}
+
+/* Debug layout mode (?debugLayout=1): يوضّح حدود الشبكة/المرن لتشخيص نزول التاريخ وCVV. */
+.debug-layout [data-testid="card-header-row"],
+.debug-layout [data-testid="card-body-row"],
+.debug-layout [data-testid="timeline-card-header"],
+.debug-layout [data-testid="timeline-card-body"] {
+  outline: 1px dashed rgba(59, 130, 246, 0.9);
+  outline-offset: -1px;
+}
+.debug-layout [data-testid="card-header-row"] > *,
+.debug-layout [data-testid="card-body-row"] > *,
+.debug-layout [data-testid="timeline-card-header"] > *,
+.debug-layout [data-testid="timeline-card-body"] > * {
+  outline: 1px dashed rgba(245, 158, 11, 0.85);
+  outline-offset: -1px;
+  position: relative;
+}
+.debug-layout [data-testid="card-expiry"]::after,
+.debug-layout [data-testid="card-cvv"]::after,
+.debug-layout [data-testid="timeline-card-expiry"]::after,
+.debug-layout [data-testid="timeline-card-cvv"]::after {
+  content: attr(data-testid);
+  position: absolute;
+  top: -10px;
+  inset-inline-end: 0;
+  font-size: 9px;
+  color: rgba(245, 158, 11, 0.95);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0 3px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* CVV / expiry flash animation — brief highlight when a fresh value arrives */
+@keyframes admin-card-flash {
+  0%   { box-shadow: 0 0 0 0 color-mix(in oklab, var(--admin-success-text) 60%, transparent); transform: scale(1); }
+  30%  { box-shadow: 0 0 0 6px color-mix(in oklab, var(--admin-success-text) 0%, transparent); transform: scale(1.06); }
+  100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+}
+.admin-card-flash {
+  animation: admin-card-flash 1.1s ease-out 1;
+}
+
+/* Light skeleton block for sidebar / card placeholders */
+@keyframes admin-skeleton-shine {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.admin-skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--admin-text-muted) 10%, transparent) 0%,
+    color-mix(in oklab, var(--admin-text-muted) 22%, transparent) 50%,
+    color-mix(in oklab, var(--admin-text-muted) 10%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: admin-skeleton-shine 1.4s linear infinite;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+/* ============ App-like PWA shell ============ */
+:root {
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-radius-lg: 18px;
+  --app-radius-md: 14px;
+  --app-elev-1: 0 1px 2px rgba(15,23,42,.06), 0 2px 8px rgba(15,23,42,.06);
+  --app-elev-2: 0 4px 14px rgba(15,23,42,.10), 0 2px 4px rgba(15,23,42,.06);
+}
+.dark {
+  --app-elev-1: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.28);
+  --app-elev-2: 0 6px 22px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
+}
+
+/* Body padding so the mobile tab bar never covers content */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(64px + var(--app-safe-bottom)); }
+}
+
+/* Glass-app sticky header polish */
+.admin-toolbar-sticky {
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  background: color-mix(in oklab, var(--admin-bg-header) 82%, transparent) !important;
+  border-bottom: 1px solid var(--admin-border);
+  padding-top: max(var(--app-safe-top), 0px);
+}
+
+/* Softer, more "app" cards */
+.admin-page [class*="rounded-2xl"],
+.admin-page [class*="rounded-xl"] {
+  border-radius: var(--app-radius-lg);
+}
+.admin-page .rounded-lg { border-radius: var(--app-radius-md); }
+
+/* Larger tap targets on mobile */
+@media (max-width: 767px) {
+  .admin-page button,
+  .admin-page [role="tab"] { min-height: 40px; }
+}
+
+/* ============ Mobile bottom tab bar ============ */
+.app-tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 6px 8px calc(6px + var(--app-safe-bottom));
+  background: color-mix(in oklab, var(--admin-bg-header) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-top: 1px solid var(--admin-border);
+  box-shadow: 0 -6px 20px rgba(0,0,0,.12);
+}
+.app-tabbar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  color: var(--admin-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  background: transparent;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.app-tabbar-item:active { transform: scale(.94); }
+.app-tabbar-item.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--admin-accent), var(--admin-accent-dark));
+  box-shadow: var(--app-elev-1);
+}
+
+/* Smooth custom scrollbar for sidebar info column */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--admin-accent) 55%, transparent) transparent;
+  -webkit-overflow-scrolling: touch; /* iOS momentum */
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  touch-action: pan-y;
+}
+.sidebar-scroll::-webkit-scrollbar { width: 10px; }
+.sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--admin-accent) 50%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  min-height: 40px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--admin-accent) 75%, transparent);
+  background-clip: padding-box;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-scroll { scroll-behavior: auto; }
+}
+
+/* Loading indicator bar pinned to the top of the info column.
+   Uses sticky positioning so it never shifts layout height. */
+.sidebar-loading-bar {
+  position: sticky;
+  top: 0;
+  height: 2px;
+  width: 100%;
+  margin-bottom: -2px; /* reserve zero extra space in flow */
+  overflow: hidden;
+  background: transparent;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+.sidebar-loading-bar.is-active {
+  opacity: 1;
+}
+.sidebar-loading-bar.is-active::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--admin-accent) 85%, transparent),
+    transparent
+  );
+  animation: sidebarLoadingBar 700ms ease-in-out;
+}
+@keyframes sidebarLoadingBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-loading-bar.is-active::after { animation: none; }
 }

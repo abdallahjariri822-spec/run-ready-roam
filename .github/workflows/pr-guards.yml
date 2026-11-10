@@ -1,0 +1,89 @@
+name: PR Guards
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: pr-guards-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    name: Prebuild checks, build, and security audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: ESLint
+        run: bun run lint
+
+      - name: TypeScript typecheck
+        run: bunx tsgo --noEmit
+
+      # Individual prebuild guards — run each so a failure names the exact check
+      - name: Check no hardcoded text-px
+        run: node scripts/check-no-hardcoded-text-px.mjs
+
+      - name: Check server functions
+        run: node scripts/check-server-functions.mjs
+
+      - name: Check SEO audit guards
+        run: node scripts/check-seo-audit-guards.mjs
+
+      - name: Check no ADMIN_RECOVERY_TOKEN references
+        run: node scripts/check-no-admin-recovery-token.mjs
+
+      - name: Check no SUPABASE_SERVICE_ROLE_KEY in client code
+        run: node scripts/check-no-service-role-in-client.mjs
+
+      - name: Check auth guards (server fns + admin routes)
+        run: node scripts/check-auth-guards.mjs
+
+      - name: Check RLS policies for sensitive tables
+        run: node scripts/check-rls-policies.mjs
+
+      - name: Live RLS probe (skipped when no secrets)
+        env:
+          EXT_SUPABASE_URL: ${{ secrets.EXT_SUPABASE_URL }}
+          EXT_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.EXT_SUPABASE_PUBLISHABLE_KEY }}
+        run: node scripts/rls-live-probe.mjs
+
+      # Full build (also runs prebuild via package.json script)
+      - name: Build
+        run: bun run build
+        env:
+          SUPABASE_URL: https://ci.invalid
+          SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+          VITE_SUPABASE_URL: https://ci.invalid
+          VITE_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+
+      - name: Upload build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output-${{ github.event.pull_request.number || github.sha }}
+          path: |
+            .output
+            dist
+            build
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Security audit (high+critical)
+        run: bun audit --prod --severity high

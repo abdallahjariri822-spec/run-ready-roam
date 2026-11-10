@@ -1,0 +1,35 @@
+# Security-only PRs are always opened by Dependabot regardless of schedule
+# (see docs.github.com/en/code-security/dependabot/dependabot-security-updates).
+# Auto-merge policy lives in .github/workflows/dependabot-auto-merge.yml —
+# security updates + non-major version bumps are auto-approved and squash-merged
+# once required checks pass. Major non-security bumps still require review.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    open-pull-requests-limit: 10
+    labels: ["dependencies"]
+    groups:
+      radix-ui:
+        patterns: ["@radix-ui/*"]
+      tanstack:
+        patterns: ["@tanstack/*"]
+      types:
+        patterns: ["@types/*"]
+      dev-minor:
+        dependency-type: development
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    labels: ["dependencies", "github-actions"]

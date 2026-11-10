@@ -1,0 +1,30 @@
+name: sync-incomplete registrations
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call sync-incomplete endpoint
+        env:
+          SYNC_CRON_SECRET: ${{ secrets.SYNC_CRON_SECRET }}
+          SYNC_URL: https://id-preview--ce260664-8565-43fc-8c3a-69101e044cf1.lovable.app/api/public/sync-incomplete
+        run: |
+          if [ -z "$SYNC_CRON_SECRET" ]; then
+            echo "SYNC_CRON_SECRET secret missing — skipping (endpoint returns 503)."
+            exit 0
+          fi
+          RESP=$(curl -sS -w "\nHTTP:%{http_code}" -X POST \
+            -H "x-cron-secret: $SYNC_CRON_SECRET" \
+            "$SYNC_URL")
+          echo "$RESP"
+          CODE=$(echo "$RESP" | tail -n1 | sed 's/HTTP://')
+          if [ "$CODE" != "200" ]; then
+            echo "Sync failed with HTTP $CODE" >&2
+            exit 1
+          fi
