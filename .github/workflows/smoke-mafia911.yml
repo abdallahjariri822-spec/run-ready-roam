@@ -1,0 +1,57 @@
+name: Smoke — /mafia911
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: "URL to smoke-test (defaults to production)"
+        required: false
+        default: "https://id-preview--ce260664-8565-43fc-8c3a-69101e044cf1.lovable.app"
+  schedule:
+    # كل 30 دقيقة للتأكد من صحة النشر
+    - cron: "*/30 * * * *"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-mafia911-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: Post-deploy smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Wait 60s for deploy propagation (push only)
+        if: github.event_name == 'push'
+        run: sleep 60
+
+      - name: Run smoke test
+        id: smoke
+        env:
+          SMOKE_URL: ${{ github.event.inputs.target_url || 'https://id-preview--ce260664-8565-43fc-8c3a-69101e044cf1.lovable.app' }}
+          SMOKE_MIN_CARDS: "6"
+        run: |
+          set +e
+          OUT=$(node scripts/smoke-test-mafia911.mjs 2>&1)
+          CODE=$?
+          echo "$OUT"
+          {
+            echo "## Smoke: /mafia911"
+            echo ""
+            echo "Target: \`$SMOKE_URL\`"
+            echo ""
+            echo '```'
+            echo "$OUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $CODE

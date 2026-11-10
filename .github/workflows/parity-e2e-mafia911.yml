@@ -1,0 +1,66 @@
+name: parity & e2e /mafia911
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: parity-e2e-mafia911
+  cancel-in-progress: false
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Wait for deployment to propagate
+        if: github.event_name == 'push'
+        run: sleep 60
+      - name: Run parity check
+        id: parity
+        run: |
+          set +e
+          OUTPUT=$(bun run parity:mafia911 2>&1)
+          CODE=$?
+          echo "$OUTPUT"
+          {
+            echo "### Parity result"
+            echo '```'
+            echo "$OUTPUT"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $CODE
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: parity
+    if: ${{ secrets.ADMIN_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Run E2E card-count check
+        env:
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          TARGET_URL: https://id-preview--ce260664-8565-43fc-8c3a-69101e044cf1.lovable.app
+        run: |
+          set +e
+          OUTPUT=$(bun run e2e:mafia911 2>&1)
+          CODE=$?
+          # Strip any accidental password echoes defensively.
+          SANITIZED=$(printf '%s' "$OUTPUT" | sed "s|${ADMIN_PASSWORD}|***|g")
+          echo "$SANITIZED"
+          {
+            echo "### E2E result"
+            echo '```'
+            echo "$SANITIZED"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $CODE

@@ -1,0 +1,80 @@
+name: PR Preview Deploy
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+  deployments: write
+
+jobs:
+  preview:
+    name: Build and deploy PR preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build
+        run: bun run build
+        env:
+          SUPABASE_URL: https://ci.invalid
+          SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+          VITE_SUPABASE_URL: https://ci.invalid
+          VITE_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+
+      # Deploy to Cloudflare Pages — requires repo secrets:
+      # CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_PAGES_PROJECT
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        if: ${{ env.HAS_CF_TOKEN == 'true' }}
+        env:
+          HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          BRANCH="pr-${{ github.event.pull_request.number }}"
+          OUTPUT=$(bunx wrangler pages deploy dist \
+            --project-name "${{ secrets.CLOUDFLARE_PAGES_PROJECT }}" \
+            --branch "$BRANCH" 2>&1)
+          echo "$OUTPUT"
+          URL=$(echo "$OUTPUT" | grep -Eo 'https://[a-zA-Z0-9.-]+\.pages\.dev' | head -n1)
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Comment preview URL on PR
+        if: ${{ steps.deploy.outputs.url != '' }}
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: preview-url
+          message: |
+            🚀 **Preview deployed**
+
+            - URL: ${{ steps.deploy.outputs.url }}
+            - Commit: `${{ github.event.pull_request.head.sha }}`
+
+            Auto-updated on every push.
+
+      - name: Note missing preview secrets
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: preview-url
+          message: |
+            ℹ️ Preview deploy skipped — add `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+            and `CLOUDFLARE_PAGES_PROJECT` repo secrets to enable per-PR preview URLs.

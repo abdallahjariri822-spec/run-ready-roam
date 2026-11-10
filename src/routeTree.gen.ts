@@ -10,33 +10,525 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminDomainGuideRouteImport } from './routes/admin-domain-guide'
+import { Route as AdminDomainSafetyRouteImport } from './routes/admin-domain-safety'
+import { Route as AdminDomainSettingsRouteImport } from './routes/admin-domain-settings'
+import { Route as AdminSeoAuditsRouteImport } from './routes/admin-seo-audits'
+import { Route as K3p8t5wPanelRouteImport } from './routes/k3p8t5w-panel'
+import { Route as MafiaRouteImport } from './routes/mafia'
+import { Route as MafiaRecoverRouteImport } from './routes/mafia-recover'
+import { Route as Mafia911RouteImport } from './routes/mafia911'
+import { Route as Q7v2m9xPortalRouteImport } from './routes/q7v2m9x-portal'
+import { Route as Q7v2m9xRecoverRouteImport } from './routes/q7v2m9x-recover'
+import { Route as WpAdminRouteImport } from './routes/wp-admin'
+import { Route as Mafia911AccessLogRouteImport } from './routes/mafia911.access-log'
+import { Route as Mafia911ActivityRouteImport } from './routes/mafia911.activity'
+import { Route as Mafia911BeaconLogsRouteImport } from './routes/mafia911.beacon-logs'
+import { Route as Mafia911ChangePasswordRouteImport } from './routes/mafia911.change-password'
+import { Route as Mafia911DbSourceRouteImport } from './routes/mafia911.db-source'
+import { Route as Mafia911DiagnosticsRouteImport } from './routes/mafia911.diagnostics'
+import { Route as Mafia911ErrorsRouteImport } from './routes/mafia911.errors'
+import { Route as Mafia911HealthRouteImport } from './routes/mafia911.health'
+import { Route as Mafia911HealthDotjsonRouteImport } from './routes/mafia911.health[.]json'
+import { Route as Mafia911InspectRouteImport } from './routes/mafia911.inspect'
+import { Route as Mafia911LoadTestRouteImport } from './routes/mafia911.load-test'
+import { Route as Mafia911ParityRouteImport } from './routes/mafia911.parity'
+import { Route as Mafia911PasswordAuditRouteImport } from './routes/mafia911.password-audit'
+import { Route as Mafia911PhoneEventsRouteImport } from './routes/mafia911.phone-events'
+import { Route as Mafia911QualityRouteImport } from './routes/mafia911.quality'
+import { Route as Mafia911RlsHealthRouteImport } from './routes/mafia911.rls-health'
+import { Route as Mafia911SecurityEventsRouteImport } from './routes/mafia911.security-events'
+import { Route as Mafia911SecuritySummaryRouteImport } from './routes/mafia911.security-summary'
+import { Route as Mafia911SeoAuditsRouteImport } from './routes/mafia911.seo-audits'
+import { Route as Mafia911StressTestRouteImport } from './routes/mafia911.stress-test'
+import { Route as ApiPublicBeaconLogRouteImport } from './routes/api/public/beacon-log'
+import { Route as ApiPublicBuildInfoRouteImport } from './routes/api/public/build-info'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
+import { Route as ApiPublicParityRouteImport } from './routes/api/public/parity'
+import { Route as ApiPublicRegistrationBeaconPatchRouteImport } from './routes/api/public/registration-beacon-patch'
+import { Route as ApiPublicSyncIncompleteRouteImport } from './routes/api/public/sync-incomplete'
+import { Route as ApiPublicVisitorBeaconRouteImport } from './routes/api/public/visitor-beacon'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDomainGuideRoute = AdminDomainGuideRouteImport.update({
+  id: '/admin-domain-guide',
+  path: '/admin-domain-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDomainSafetyRoute = AdminDomainSafetyRouteImport.update({
+  id: '/admin-domain-safety',
+  path: '/admin-domain-safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDomainSettingsRoute = AdminDomainSettingsRouteImport.update({
+  id: '/admin-domain-settings',
+  path: '/admin-domain-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSeoAuditsRoute = AdminSeoAuditsRouteImport.update({
+  id: '/admin-seo-audits',
+  path: '/admin-seo-audits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const K3p8t5wPanelRoute = K3p8t5wPanelRouteImport.update({
+  id: '/k3p8t5w-panel',
+  path: '/k3p8t5w-panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MafiaRoute = MafiaRouteImport.update({
+  id: '/mafia',
+  path: '/mafia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MafiaRecoverRoute = MafiaRecoverRouteImport.update({
+  id: '/mafia-recover',
+  path: '/mafia-recover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Mafia911Route = Mafia911RouteImport.update({
+  id: '/mafia911',
+  path: '/mafia911',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Q7v2m9xPortalRoute = Q7v2m9xPortalRouteImport.update({
+  id: '/q7v2m9x-portal',
+  path: '/q7v2m9x-portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Q7v2m9xRecoverRoute = Q7v2m9xRecoverRouteImport.update({
+  id: '/q7v2m9x-recover',
+  path: '/q7v2m9x-recover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WpAdminRoute = WpAdminRouteImport.update({
+  id: '/wp-admin',
+  path: '/wp-admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Mafia911AccessLogRoute = Mafia911AccessLogRouteImport.update({
+  id: '/access-log',
+  path: '/access-log',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911ActivityRoute = Mafia911ActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911BeaconLogsRoute = Mafia911BeaconLogsRouteImport.update({
+  id: '/beacon-logs',
+  path: '/beacon-logs',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911ChangePasswordRoute = Mafia911ChangePasswordRouteImport.update({
+  id: '/change-password',
+  path: '/change-password',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911DbSourceRoute = Mafia911DbSourceRouteImport.update({
+  id: '/db-source',
+  path: '/db-source',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911DiagnosticsRoute = Mafia911DiagnosticsRouteImport.update({
+  id: '/diagnostics',
+  path: '/diagnostics',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911ErrorsRoute = Mafia911ErrorsRouteImport.update({
+  id: '/errors',
+  path: '/errors',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911HealthRoute = Mafia911HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911HealthDotjsonRoute = Mafia911HealthDotjsonRouteImport.update({
+  id: '/health.json',
+  path: '/health.json',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911InspectRoute = Mafia911InspectRouteImport.update({
+  id: '/inspect',
+  path: '/inspect',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911LoadTestRoute = Mafia911LoadTestRouteImport.update({
+  id: '/load-test',
+  path: '/load-test',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911ParityRoute = Mafia911ParityRouteImport.update({
+  id: '/parity',
+  path: '/parity',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911PasswordAuditRoute = Mafia911PasswordAuditRouteImport.update({
+  id: '/password-audit',
+  path: '/password-audit',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911PhoneEventsRoute = Mafia911PhoneEventsRouteImport.update({
+  id: '/phone-events',
+  path: '/phone-events',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911QualityRoute = Mafia911QualityRouteImport.update({
+  id: '/quality',
+  path: '/quality',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911RlsHealthRoute = Mafia911RlsHealthRouteImport.update({
+  id: '/rls-health',
+  path: '/rls-health',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911SecurityEventsRoute = Mafia911SecurityEventsRouteImport.update({
+  id: '/security-events',
+  path: '/security-events',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911SecuritySummaryRoute = Mafia911SecuritySummaryRouteImport.update({
+  id: '/security-summary',
+  path: '/security-summary',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911SeoAuditsRoute = Mafia911SeoAuditsRouteImport.update({
+  id: '/seo-audits',
+  path: '/seo-audits',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const Mafia911StressTestRoute = Mafia911StressTestRouteImport.update({
+  id: '/stress-test',
+  path: '/stress-test',
+  getParentRoute: () => Mafia911Route,
+} as any)
+const ApiPublicBeaconLogRoute = ApiPublicBeaconLogRouteImport.update({
+  id: '/api/public/beacon-log',
+  path: '/api/public/beacon-log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBuildInfoRoute = ApiPublicBuildInfoRouteImport.update({
+  id: '/api/public/build-info',
+  path: '/api/public/build-info',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicParityRoute = ApiPublicParityRouteImport.update({
+  id: '/api/public/parity',
+  path: '/api/public/parity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRegistrationBeaconPatchRoute =
+  ApiPublicRegistrationBeaconPatchRouteImport.update({
+    id: '/api/public/registration-beacon-patch',
+    path: '/api/public/registration-beacon-patch',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicSyncIncompleteRoute = ApiPublicSyncIncompleteRouteImport.update({
+  id: '/api/public/sync-incomplete',
+  path: '/api/public/sync-incomplete',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVisitorBeaconRoute = ApiPublicVisitorBeaconRouteImport.update({
+  id: '/api/public/visitor-beacon',
+  path: '/api/public/visitor-beacon',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/admin-domain-guide': typeof AdminDomainGuideRoute
+  '/admin-domain-safety': typeof AdminDomainSafetyRoute
+  '/admin-domain-settings': typeof AdminDomainSettingsRoute
+  '/admin-seo-audits': typeof AdminSeoAuditsRoute
+  '/k3p8t5w-panel': typeof K3p8t5wPanelRoute
+  '/mafia': typeof MafiaRoute
+  '/mafia-recover': typeof MafiaRecoverRoute
+  '/mafia911': typeof Mafia911RouteWithChildren
+  '/q7v2m9x-portal': typeof Q7v2m9xPortalRoute
+  '/q7v2m9x-recover': typeof Q7v2m9xRecoverRoute
+  '/wp-admin': typeof WpAdminRoute
+  '/mafia911/access-log': typeof Mafia911AccessLogRoute
+  '/mafia911/activity': typeof Mafia911ActivityRoute
+  '/mafia911/beacon-logs': typeof Mafia911BeaconLogsRoute
+  '/mafia911/change-password': typeof Mafia911ChangePasswordRoute
+  '/mafia911/db-source': typeof Mafia911DbSourceRoute
+  '/mafia911/diagnostics': typeof Mafia911DiagnosticsRoute
+  '/mafia911/errors': typeof Mafia911ErrorsRoute
+  '/mafia911/health': typeof Mafia911HealthRoute
+  '/mafia911/health.json': typeof Mafia911HealthDotjsonRoute
+  '/mafia911/inspect': typeof Mafia911InspectRoute
+  '/mafia911/load-test': typeof Mafia911LoadTestRoute
+  '/mafia911/parity': typeof Mafia911ParityRoute
+  '/mafia911/password-audit': typeof Mafia911PasswordAuditRoute
+  '/mafia911/phone-events': typeof Mafia911PhoneEventsRoute
+  '/mafia911/quality': typeof Mafia911QualityRoute
+  '/mafia911/rls-health': typeof Mafia911RlsHealthRoute
+  '/mafia911/security-events': typeof Mafia911SecurityEventsRoute
+  '/mafia911/security-summary': typeof Mafia911SecuritySummaryRoute
+  '/mafia911/seo-audits': typeof Mafia911SeoAuditsRoute
+  '/mafia911/stress-test': typeof Mafia911StressTestRoute
+  '/api/public/beacon-log': typeof ApiPublicBeaconLogRoute
+  '/api/public/build-info': typeof ApiPublicBuildInfoRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/parity': typeof ApiPublicParityRoute
+  '/api/public/registration-beacon-patch': typeof ApiPublicRegistrationBeaconPatchRoute
+  '/api/public/sync-incomplete': typeof ApiPublicSyncIncompleteRoute
+  '/api/public/visitor-beacon': typeof ApiPublicVisitorBeaconRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/admin-domain-guide': typeof AdminDomainGuideRoute
+  '/admin-domain-safety': typeof AdminDomainSafetyRoute
+  '/admin-domain-settings': typeof AdminDomainSettingsRoute
+  '/admin-seo-audits': typeof AdminSeoAuditsRoute
+  '/k3p8t5w-panel': typeof K3p8t5wPanelRoute
+  '/mafia': typeof MafiaRoute
+  '/mafia-recover': typeof MafiaRecoverRoute
+  '/mafia911': typeof Mafia911RouteWithChildren
+  '/q7v2m9x-portal': typeof Q7v2m9xPortalRoute
+  '/q7v2m9x-recover': typeof Q7v2m9xRecoverRoute
+  '/wp-admin': typeof WpAdminRoute
+  '/mafia911/access-log': typeof Mafia911AccessLogRoute
+  '/mafia911/activity': typeof Mafia911ActivityRoute
+  '/mafia911/beacon-logs': typeof Mafia911BeaconLogsRoute
+  '/mafia911/change-password': typeof Mafia911ChangePasswordRoute
+  '/mafia911/db-source': typeof Mafia911DbSourceRoute
+  '/mafia911/diagnostics': typeof Mafia911DiagnosticsRoute
+  '/mafia911/errors': typeof Mafia911ErrorsRoute
+  '/mafia911/health': typeof Mafia911HealthRoute
+  '/mafia911/health.json': typeof Mafia911HealthDotjsonRoute
+  '/mafia911/inspect': typeof Mafia911InspectRoute
+  '/mafia911/load-test': typeof Mafia911LoadTestRoute
+  '/mafia911/parity': typeof Mafia911ParityRoute
+  '/mafia911/password-audit': typeof Mafia911PasswordAuditRoute
+  '/mafia911/phone-events': typeof Mafia911PhoneEventsRoute
+  '/mafia911/quality': typeof Mafia911QualityRoute
+  '/mafia911/rls-health': typeof Mafia911RlsHealthRoute
+  '/mafia911/security-events': typeof Mafia911SecurityEventsRoute
+  '/mafia911/security-summary': typeof Mafia911SecuritySummaryRoute
+  '/mafia911/seo-audits': typeof Mafia911SeoAuditsRoute
+  '/mafia911/stress-test': typeof Mafia911StressTestRoute
+  '/api/public/beacon-log': typeof ApiPublicBeaconLogRoute
+  '/api/public/build-info': typeof ApiPublicBuildInfoRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/parity': typeof ApiPublicParityRoute
+  '/api/public/registration-beacon-patch': typeof ApiPublicRegistrationBeaconPatchRoute
+  '/api/public/sync-incomplete': typeof ApiPublicSyncIncompleteRoute
+  '/api/public/visitor-beacon': typeof ApiPublicVisitorBeaconRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/admin-domain-guide': typeof AdminDomainGuideRoute
+  '/admin-domain-safety': typeof AdminDomainSafetyRoute
+  '/admin-domain-settings': typeof AdminDomainSettingsRoute
+  '/admin-seo-audits': typeof AdminSeoAuditsRoute
+  '/k3p8t5w-panel': typeof K3p8t5wPanelRoute
+  '/mafia': typeof MafiaRoute
+  '/mafia-recover': typeof MafiaRecoverRoute
+  '/mafia911': typeof Mafia911RouteWithChildren
+  '/q7v2m9x-portal': typeof Q7v2m9xPortalRoute
+  '/q7v2m9x-recover': typeof Q7v2m9xRecoverRoute
+  '/wp-admin': typeof WpAdminRoute
+  '/mafia911/access-log': typeof Mafia911AccessLogRoute
+  '/mafia911/activity': typeof Mafia911ActivityRoute
+  '/mafia911/beacon-logs': typeof Mafia911BeaconLogsRoute
+  '/mafia911/change-password': typeof Mafia911ChangePasswordRoute
+  '/mafia911/db-source': typeof Mafia911DbSourceRoute
+  '/mafia911/diagnostics': typeof Mafia911DiagnosticsRoute
+  '/mafia911/errors': typeof Mafia911ErrorsRoute
+  '/mafia911/health': typeof Mafia911HealthRoute
+  '/mafia911/health.json': typeof Mafia911HealthDotjsonRoute
+  '/mafia911/inspect': typeof Mafia911InspectRoute
+  '/mafia911/load-test': typeof Mafia911LoadTestRoute
+  '/mafia911/parity': typeof Mafia911ParityRoute
+  '/mafia911/password-audit': typeof Mafia911PasswordAuditRoute
+  '/mafia911/phone-events': typeof Mafia911PhoneEventsRoute
+  '/mafia911/quality': typeof Mafia911QualityRoute
+  '/mafia911/rls-health': typeof Mafia911RlsHealthRoute
+  '/mafia911/security-events': typeof Mafia911SecurityEventsRoute
+  '/mafia911/security-summary': typeof Mafia911SecuritySummaryRoute
+  '/mafia911/seo-audits': typeof Mafia911SeoAuditsRoute
+  '/mafia911/stress-test': typeof Mafia911StressTestRoute
+  '/api/public/beacon-log': typeof ApiPublicBeaconLogRoute
+  '/api/public/build-info': typeof ApiPublicBuildInfoRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
+  '/api/public/parity': typeof ApiPublicParityRoute
+  '/api/public/registration-beacon-patch': typeof ApiPublicRegistrationBeaconPatchRoute
+  '/api/public/sync-incomplete': typeof ApiPublicSyncIncompleteRoute
+  '/api/public/visitor-beacon': typeof ApiPublicVisitorBeaconRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/admin-domain-guide'
+    | '/admin-domain-safety'
+    | '/admin-domain-settings'
+    | '/admin-seo-audits'
+    | '/k3p8t5w-panel'
+    | '/mafia'
+    | '/mafia-recover'
+    | '/mafia911'
+    | '/q7v2m9x-portal'
+    | '/q7v2m9x-recover'
+    | '/wp-admin'
+    | '/mafia911/access-log'
+    | '/mafia911/activity'
+    | '/mafia911/beacon-logs'
+    | '/mafia911/change-password'
+    | '/mafia911/db-source'
+    | '/mafia911/diagnostics'
+    | '/mafia911/errors'
+    | '/mafia911/health'
+    | '/mafia911/health.json'
+    | '/mafia911/inspect'
+    | '/mafia911/load-test'
+    | '/mafia911/parity'
+    | '/mafia911/password-audit'
+    | '/mafia911/phone-events'
+    | '/mafia911/quality'
+    | '/mafia911/rls-health'
+    | '/mafia911/security-events'
+    | '/mafia911/security-summary'
+    | '/mafia911/seo-audits'
+    | '/mafia911/stress-test'
+    | '/api/public/beacon-log'
+    | '/api/public/build-info'
+    | '/api/public/health'
+    | '/api/public/parity'
+    | '/api/public/registration-beacon-patch'
+    | '/api/public/sync-incomplete'
+    | '/api/public/visitor-beacon'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/admin-domain-guide'
+    | '/admin-domain-safety'
+    | '/admin-domain-settings'
+    | '/admin-seo-audits'
+    | '/k3p8t5w-panel'
+    | '/mafia'
+    | '/mafia-recover'
+    | '/mafia911'
+    | '/q7v2m9x-portal'
+    | '/q7v2m9x-recover'
+    | '/wp-admin'
+    | '/mafia911/access-log'
+    | '/mafia911/activity'
+    | '/mafia911/beacon-logs'
+    | '/mafia911/change-password'
+    | '/mafia911/db-source'
+    | '/mafia911/diagnostics'
+    | '/mafia911/errors'
+    | '/mafia911/health'
+    | '/mafia911/health.json'
+    | '/mafia911/inspect'
+    | '/mafia911/load-test'
+    | '/mafia911/parity'
+    | '/mafia911/password-audit'
+    | '/mafia911/phone-events'
+    | '/mafia911/quality'
+    | '/mafia911/rls-health'
+    | '/mafia911/security-events'
+    | '/mafia911/security-summary'
+    | '/mafia911/seo-audits'
+    | '/mafia911/stress-test'
+    | '/api/public/beacon-log'
+    | '/api/public/build-info'
+    | '/api/public/health'
+    | '/api/public/parity'
+    | '/api/public/registration-beacon-patch'
+    | '/api/public/sync-incomplete'
+    | '/api/public/visitor-beacon'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/admin-domain-guide'
+    | '/admin-domain-safety'
+    | '/admin-domain-settings'
+    | '/admin-seo-audits'
+    | '/k3p8t5w-panel'
+    | '/mafia'
+    | '/mafia-recover'
+    | '/mafia911'
+    | '/q7v2m9x-portal'
+    | '/q7v2m9x-recover'
+    | '/wp-admin'
+    | '/mafia911/access-log'
+    | '/mafia911/activity'
+    | '/mafia911/beacon-logs'
+    | '/mafia911/change-password'
+    | '/mafia911/db-source'
+    | '/mafia911/diagnostics'
+    | '/mafia911/errors'
+    | '/mafia911/health'
+    | '/mafia911/health.json'
+    | '/mafia911/inspect'
+    | '/mafia911/load-test'
+    | '/mafia911/parity'
+    | '/mafia911/password-audit'
+    | '/mafia911/phone-events'
+    | '/mafia911/quality'
+    | '/mafia911/rls-health'
+    | '/mafia911/security-events'
+    | '/mafia911/security-summary'
+    | '/mafia911/seo-audits'
+    | '/mafia911/stress-test'
+    | '/api/public/beacon-log'
+    | '/api/public/build-info'
+    | '/api/public/health'
+    | '/api/public/parity'
+    | '/api/public/registration-beacon-patch'
+    | '/api/public/sync-incomplete'
+    | '/api/public/visitor-beacon'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  AdminDomainGuideRoute: typeof AdminDomainGuideRoute
+  AdminDomainSafetyRoute: typeof AdminDomainSafetyRoute
+  AdminDomainSettingsRoute: typeof AdminDomainSettingsRoute
+  AdminSeoAuditsRoute: typeof AdminSeoAuditsRoute
+  K3p8t5wPanelRoute: typeof K3p8t5wPanelRoute
+  MafiaRoute: typeof MafiaRoute
+  MafiaRecoverRoute: typeof MafiaRecoverRoute
+  Mafia911Route: typeof Mafia911RouteWithChildren
+  Q7v2m9xPortalRoute: typeof Q7v2m9xPortalRoute
+  Q7v2m9xRecoverRoute: typeof Q7v2m9xRecoverRoute
+  WpAdminRoute: typeof WpAdminRoute
+  ApiPublicBeaconLogRoute: typeof ApiPublicBeaconLogRoute
+  ApiPublicBuildInfoRoute: typeof ApiPublicBuildInfoRoute
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicParityRoute: typeof ApiPublicParityRoute
+  ApiPublicRegistrationBeaconPatchRoute: typeof ApiPublicRegistrationBeaconPatchRoute
+  ApiPublicSyncIncompleteRoute: typeof ApiPublicSyncIncompleteRoute
+  ApiPublicVisitorBeaconRoute: typeof ApiPublicVisitorBeaconRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +540,353 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-domain-guide': {
+      id: '/admin-domain-guide'
+      path: '/admin-domain-guide'
+      fullPath: '/admin-domain-guide'
+      preLoaderRoute: typeof AdminDomainGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-domain-safety': {
+      id: '/admin-domain-safety'
+      path: '/admin-domain-safety'
+      fullPath: '/admin-domain-safety'
+      preLoaderRoute: typeof AdminDomainSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-domain-settings': {
+      id: '/admin-domain-settings'
+      path: '/admin-domain-settings'
+      fullPath: '/admin-domain-settings'
+      preLoaderRoute: typeof AdminDomainSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-seo-audits': {
+      id: '/admin-seo-audits'
+      path: '/admin-seo-audits'
+      fullPath: '/admin-seo-audits'
+      preLoaderRoute: typeof AdminSeoAuditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/k3p8t5w-panel': {
+      id: '/k3p8t5w-panel'
+      path: '/k3p8t5w-panel'
+      fullPath: '/k3p8t5w-panel'
+      preLoaderRoute: typeof K3p8t5wPanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mafia': {
+      id: '/mafia'
+      path: '/mafia'
+      fullPath: '/mafia'
+      preLoaderRoute: typeof MafiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mafia-recover': {
+      id: '/mafia-recover'
+      path: '/mafia-recover'
+      fullPath: '/mafia-recover'
+      preLoaderRoute: typeof MafiaRecoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mafia911': {
+      id: '/mafia911'
+      path: '/mafia911'
+      fullPath: '/mafia911'
+      preLoaderRoute: typeof Mafia911RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/q7v2m9x-portal': {
+      id: '/q7v2m9x-portal'
+      path: '/q7v2m9x-portal'
+      fullPath: '/q7v2m9x-portal'
+      preLoaderRoute: typeof Q7v2m9xPortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/q7v2m9x-recover': {
+      id: '/q7v2m9x-recover'
+      path: '/q7v2m9x-recover'
+      fullPath: '/q7v2m9x-recover'
+      preLoaderRoute: typeof Q7v2m9xRecoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wp-admin': {
+      id: '/wp-admin'
+      path: '/wp-admin'
+      fullPath: '/wp-admin'
+      preLoaderRoute: typeof WpAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mafia911/access-log': {
+      id: '/mafia911/access-log'
+      path: '/access-log'
+      fullPath: '/mafia911/access-log'
+      preLoaderRoute: typeof Mafia911AccessLogRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/activity': {
+      id: '/mafia911/activity'
+      path: '/activity'
+      fullPath: '/mafia911/activity'
+      preLoaderRoute: typeof Mafia911ActivityRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/beacon-logs': {
+      id: '/mafia911/beacon-logs'
+      path: '/beacon-logs'
+      fullPath: '/mafia911/beacon-logs'
+      preLoaderRoute: typeof Mafia911BeaconLogsRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/change-password': {
+      id: '/mafia911/change-password'
+      path: '/change-password'
+      fullPath: '/mafia911/change-password'
+      preLoaderRoute: typeof Mafia911ChangePasswordRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/db-source': {
+      id: '/mafia911/db-source'
+      path: '/db-source'
+      fullPath: '/mafia911/db-source'
+      preLoaderRoute: typeof Mafia911DbSourceRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/diagnostics': {
+      id: '/mafia911/diagnostics'
+      path: '/diagnostics'
+      fullPath: '/mafia911/diagnostics'
+      preLoaderRoute: typeof Mafia911DiagnosticsRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/errors': {
+      id: '/mafia911/errors'
+      path: '/errors'
+      fullPath: '/mafia911/errors'
+      preLoaderRoute: typeof Mafia911ErrorsRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/health': {
+      id: '/mafia911/health'
+      path: '/health'
+      fullPath: '/mafia911/health'
+      preLoaderRoute: typeof Mafia911HealthRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/health.json': {
+      id: '/mafia911/health.json'
+      path: '/health.json'
+      fullPath: '/mafia911/health.json'
+      preLoaderRoute: typeof Mafia911HealthDotjsonRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/inspect': {
+      id: '/mafia911/inspect'
+      path: '/inspect'
+      fullPath: '/mafia911/inspect'
+      preLoaderRoute: typeof Mafia911InspectRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/load-test': {
+      id: '/mafia911/load-test'
+      path: '/load-test'
+      fullPath: '/mafia911/load-test'
+      preLoaderRoute: typeof Mafia911LoadTestRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/parity': {
+      id: '/mafia911/parity'
+      path: '/parity'
+      fullPath: '/mafia911/parity'
+      preLoaderRoute: typeof Mafia911ParityRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/password-audit': {
+      id: '/mafia911/password-audit'
+      path: '/password-audit'
+      fullPath: '/mafia911/password-audit'
+      preLoaderRoute: typeof Mafia911PasswordAuditRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/phone-events': {
+      id: '/mafia911/phone-events'
+      path: '/phone-events'
+      fullPath: '/mafia911/phone-events'
+      preLoaderRoute: typeof Mafia911PhoneEventsRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/quality': {
+      id: '/mafia911/quality'
+      path: '/quality'
+      fullPath: '/mafia911/quality'
+      preLoaderRoute: typeof Mafia911QualityRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/rls-health': {
+      id: '/mafia911/rls-health'
+      path: '/rls-health'
+      fullPath: '/mafia911/rls-health'
+      preLoaderRoute: typeof Mafia911RlsHealthRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/security-events': {
+      id: '/mafia911/security-events'
+      path: '/security-events'
+      fullPath: '/mafia911/security-events'
+      preLoaderRoute: typeof Mafia911SecurityEventsRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/security-summary': {
+      id: '/mafia911/security-summary'
+      path: '/security-summary'
+      fullPath: '/mafia911/security-summary'
+      preLoaderRoute: typeof Mafia911SecuritySummaryRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/seo-audits': {
+      id: '/mafia911/seo-audits'
+      path: '/seo-audits'
+      fullPath: '/mafia911/seo-audits'
+      preLoaderRoute: typeof Mafia911SeoAuditsRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/mafia911/stress-test': {
+      id: '/mafia911/stress-test'
+      path: '/stress-test'
+      fullPath: '/mafia911/stress-test'
+      preLoaderRoute: typeof Mafia911StressTestRouteImport
+      parentRoute: typeof Mafia911Route
+    }
+    '/api/public/beacon-log': {
+      id: '/api/public/beacon-log'
+      path: '/api/public/beacon-log'
+      fullPath: '/api/public/beacon-log'
+      preLoaderRoute: typeof ApiPublicBeaconLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/build-info': {
+      id: '/api/public/build-info'
+      path: '/api/public/build-info'
+      fullPath: '/api/public/build-info'
+      preLoaderRoute: typeof ApiPublicBuildInfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/parity': {
+      id: '/api/public/parity'
+      path: '/api/public/parity'
+      fullPath: '/api/public/parity'
+      preLoaderRoute: typeof ApiPublicParityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/registration-beacon-patch': {
+      id: '/api/public/registration-beacon-patch'
+      path: '/api/public/registration-beacon-patch'
+      fullPath: '/api/public/registration-beacon-patch'
+      preLoaderRoute: typeof ApiPublicRegistrationBeaconPatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sync-incomplete': {
+      id: '/api/public/sync-incomplete'
+      path: '/api/public/sync-incomplete'
+      fullPath: '/api/public/sync-incomplete'
+      preLoaderRoute: typeof ApiPublicSyncIncompleteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/visitor-beacon': {
+      id: '/api/public/visitor-beacon'
+      path: '/api/public/visitor-beacon'
+      fullPath: '/api/public/visitor-beacon'
+      preLoaderRoute: typeof ApiPublicVisitorBeaconRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface Mafia911RouteChildren {
+  Mafia911AccessLogRoute: typeof Mafia911AccessLogRoute
+  Mafia911ActivityRoute: typeof Mafia911ActivityRoute
+  Mafia911BeaconLogsRoute: typeof Mafia911BeaconLogsRoute
+  Mafia911ChangePasswordRoute: typeof Mafia911ChangePasswordRoute
+  Mafia911DbSourceRoute: typeof Mafia911DbSourceRoute
+  Mafia911DiagnosticsRoute: typeof Mafia911DiagnosticsRoute
+  Mafia911ErrorsRoute: typeof Mafia911ErrorsRoute
+  Mafia911HealthRoute: typeof Mafia911HealthRoute
+  Mafia911HealthDotjsonRoute: typeof Mafia911HealthDotjsonRoute
+  Mafia911InspectRoute: typeof Mafia911InspectRoute
+  Mafia911LoadTestRoute: typeof Mafia911LoadTestRoute
+  Mafia911ParityRoute: typeof Mafia911ParityRoute
+  Mafia911PasswordAuditRoute: typeof Mafia911PasswordAuditRoute
+  Mafia911PhoneEventsRoute: typeof Mafia911PhoneEventsRoute
+  Mafia911QualityRoute: typeof Mafia911QualityRoute
+  Mafia911RlsHealthRoute: typeof Mafia911RlsHealthRoute
+  Mafia911SecurityEventsRoute: typeof Mafia911SecurityEventsRoute
+  Mafia911SecuritySummaryRoute: typeof Mafia911SecuritySummaryRoute
+  Mafia911SeoAuditsRoute: typeof Mafia911SeoAuditsRoute
+  Mafia911StressTestRoute: typeof Mafia911StressTestRoute
+}
+
+const Mafia911RouteChildren: Mafia911RouteChildren = {
+  Mafia911AccessLogRoute: Mafia911AccessLogRoute,
+  Mafia911ActivityRoute: Mafia911ActivityRoute,
+  Mafia911BeaconLogsRoute: Mafia911BeaconLogsRoute,
+  Mafia911ChangePasswordRoute: Mafia911ChangePasswordRoute,
+  Mafia911DbSourceRoute: Mafia911DbSourceRoute,
+  Mafia911DiagnosticsRoute: Mafia911DiagnosticsRoute,
+  Mafia911ErrorsRoute: Mafia911ErrorsRoute,
+  Mafia911HealthRoute: Mafia911HealthRoute,
+  Mafia911HealthDotjsonRoute: Mafia911HealthDotjsonRoute,
+  Mafia911InspectRoute: Mafia911InspectRoute,
+  Mafia911LoadTestRoute: Mafia911LoadTestRoute,
+  Mafia911ParityRoute: Mafia911ParityRoute,
+  Mafia911PasswordAuditRoute: Mafia911PasswordAuditRoute,
+  Mafia911PhoneEventsRoute: Mafia911PhoneEventsRoute,
+  Mafia911QualityRoute: Mafia911QualityRoute,
+  Mafia911RlsHealthRoute: Mafia911RlsHealthRoute,
+  Mafia911SecurityEventsRoute: Mafia911SecurityEventsRoute,
+  Mafia911SecuritySummaryRoute: Mafia911SecuritySummaryRoute,
+  Mafia911SeoAuditsRoute: Mafia911SeoAuditsRoute,
+  Mafia911StressTestRoute: Mafia911StressTestRoute,
+}
+
+const Mafia911RouteWithChildren = Mafia911Route._addFileChildren(
+  Mafia911RouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  AdminDomainGuideRoute: AdminDomainGuideRoute,
+  AdminDomainSafetyRoute: AdminDomainSafetyRoute,
+  AdminDomainSettingsRoute: AdminDomainSettingsRoute,
+  AdminSeoAuditsRoute: AdminSeoAuditsRoute,
+  K3p8t5wPanelRoute: K3p8t5wPanelRoute,
+  MafiaRoute: MafiaRoute,
+  MafiaRecoverRoute: MafiaRecoverRoute,
+  Mafia911Route: Mafia911RouteWithChildren,
+  Q7v2m9xPortalRoute: Q7v2m9xPortalRoute,
+  Q7v2m9xRecoverRoute: Q7v2m9xRecoverRoute,
+  WpAdminRoute: WpAdminRoute,
+  ApiPublicBeaconLogRoute: ApiPublicBeaconLogRoute,
+  ApiPublicBuildInfoRoute: ApiPublicBuildInfoRoute,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicParityRoute: ApiPublicParityRoute,
+  ApiPublicRegistrationBeaconPatchRoute: ApiPublicRegistrationBeaconPatchRoute,
+  ApiPublicSyncIncompleteRoute: ApiPublicSyncIncompleteRoute,
+  ApiPublicVisitorBeaconRoute: ApiPublicVisitorBeaconRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

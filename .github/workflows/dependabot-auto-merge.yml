@@ -1,0 +1,47 @@
+name: Dependabot auto-merge
+
+on: pull_request_target
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Auto-merge only low-risk changes:
+      #  - any security update (patch/minor/major)
+      #  - non-security patch or minor updates
+      # Major non-security bumps still require human review.
+      - name: Enable auto-merge for safe updates
+        if: |
+          steps.meta.outputs.dependency-type == 'direct:production' ||
+          steps.meta.outputs.dependency-type == 'direct:development' ||
+          steps.meta.outputs.dependency-type == 'indirect'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          ALERT_STATE: ${{ steps.meta.outputs.alert-state }}
+        run: |
+          if [[ "$ALERT_STATE" == "AUTO_DISMISSED" || "$ALERT_STATE" == "DISMISSED" ]]; then
+            echo "Alert dismissed — skipping auto-merge."
+            exit 0
+          fi
+          IS_SECURITY="${{ steps.meta.outputs.ghsa-id != '' }}"
+          if [[ "$IS_SECURITY" == "true" ]] \
+             || [[ "$UPDATE_TYPE" == "version-update:semver-patch" ]] \
+             || [[ "$UPDATE_TYPE" == "version-update:semver-minor" ]]; then
+            gh pr review "$PR_URL" --approve -b "Auto-approved by Dependabot policy ($UPDATE_TYPE)."
+            gh pr merge --auto --squash "$PR_URL"
+          else
+            echo "Major non-security update — leaving for manual review."
+          fi

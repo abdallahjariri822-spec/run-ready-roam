@@ -44,17 +44,33 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
-// Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
-// CompressionStream) or set content-encoding here or in a server route: the body gets encoded
-// twice and renders garbled.
+function isServerFnRequest(request: Request): boolean {
+  try {
+    return new URL(request.url).pathname.startsWith("/_serverFn/");
+  } catch {
+    return false;
+  }
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const isServerFn = isServerFnRequest(request);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
+      // Don't swap server-function JSON error responses for the HTML error page —
+      // clients (useQuery, AdminGuard) need the structured error to react (e.g. redirect
+      // to /auth on UNAUTHORIZED_ADMIN) instead of showing a full-screen crash.
+      if (isServerFn) return response;
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);
+      if (isServerFn) {
+        return new Response(
+          JSON.stringify({ error: (error as Error)?.message ?? "Server error" }),
+          { status: 500, headers: { "content-type": "application/json; charset=utf-8" } },
+        );
+      }
       return new Response(renderErrorPage(), {
         status: 500,
         headers: { "content-type": "text/html; charset=utf-8" },

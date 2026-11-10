@@ -1,0 +1,55 @@
+name: Playwright (Card Layout)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: playwright-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  card-layout:
+    name: Card corners — visual regression, RTL/LTR, a11y
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright (with browsers)
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run — card corner position (7 viewports × RTL/LTR + visual regression)
+        run: python3 tests/card-corner-position.spec.py
+
+      - name: Run — debug toggle a11y + interaction
+        run: python3 tests/card-debug-toggle.spec.py
+
+      - name: Run — variable card number lengths
+        run: python3 tests/card-number-lengths.spec.py
+
+      - name: Upload screenshots + diffs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-card-layout-${{ github.event.pull_request.number || github.sha }}
+          path: |
+            tmp/browser/**
+            tests/__snapshots__/card-corners/**
+          if-no-files-found: ignore
+          retention-days: 14

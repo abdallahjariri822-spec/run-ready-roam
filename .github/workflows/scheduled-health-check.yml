@@ -1,0 +1,84 @@
+name: Scheduled Health Check
+
+on:
+  schedule:
+    # كل 6 ساعات
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: scheduled-health-check
+  cancel-in-progress: true
+
+
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      # 1) تنظيف الـ artifacts القديمة تلقائياً قبل أي رفع جديد
+      - name: Clean up old artifacts (Auto-delete)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.rest.actions.listArtifactsForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+            });
+            for (const artifact of artifacts.data.artifacts) {
+              console.log(`Deleting artifact: ${artifact.name} (ID: ${artifact.id})`);
+              await github.rest.actions.deleteArtifact({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                artifact_id: artifact.id,
+              });
+            }
+
+      # 2) جلب الكود
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 3) إعداد Bun
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # 4) تثبيت التبعيات
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # 5) فحص TypeScript
+      - name: Type check
+        run: bunx tsgo --noEmit
+        continue-on-error: true
+
+      # 6) بناء المشروع للتأكد من عدم وجود أخطاء
+      - name: Build project
+        run: bun run build
+
+      # 7) فحص صحة الرابط المنشور
+      - name: Ping production URL
+        run: |
+          echo "Checking https://id-preview--ce260664-8565-43fc-8c3a-69101e044cf1.lovable.app ..."
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://id-preview--ce260664-8565-43fc-8c3a-69101e044cf1.lovable.app)
+          echo "HTTP Status: $STATUS"
+          if [ "$STATUS" -ne 200 ]; then
+            echo "❌ Production URL returned $STATUS"
+            exit 1
+          fi
+          echo "✅ Production URL healthy"
+
+      # 8) رفع نتائج البناء كـ artifact (بعد التنظيف في الخطوة 1)
+      - name: Upload build artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output-${{ github.run_number }}
+          path: .output
+          retention-days: 3
+          if-no-files-found: ignore
