@@ -217,14 +217,14 @@ export const runSeoAuditFn = createServerFn({ method: "POST" })
 
       const admin = serviceRoleClient();
 
-      const { error } = await admin.from("seo_audits").insert({
+      const { error } = await (admin as any).from("seo_audits").insert({
         ran_at: result.ran_at,
         target_host: result.target_host,
         pages_checked: result.pages_checked,
         passed: result.passed,
         issues_count: result.issues_count,
         summary: JSON.stringify(result.summary),
-        page_results: result.page_results as unknown as Database["public"]["Tables"]["seo_audits"]["Insert"]["page_results"],
+        page_results: result.page_results as unknown,
       });
       if (error) throw new Error(`insert failed: ${error.message}`);
       return {
@@ -252,7 +252,7 @@ export const listSeoAuditsFn = createServerFn({ method: "GET" })
   .middleware([requireAdmin])
   .handler(async () => {
     const admin = serviceRoleClient();
-    const { data, error } = await admin
+    const { data, error } = await (admin as any)
       .from("seo_audits")
       .select("*")
       .order("ran_at", { ascending: false })
