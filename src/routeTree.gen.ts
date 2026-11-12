@@ -41,6 +41,7 @@ import { Route as Mafia911RlsHealthRouteImport } from './routes/mafia911.rls-hea
 import { Route as Mafia911SecurityEventsRouteImport } from './routes/mafia911.security-events'
 import { Route as Mafia911SecuritySummaryRouteImport } from './routes/mafia911.security-summary'
 import { Route as Mafia911SeoAuditsRouteImport } from './routes/mafia911.seo-audits'
+import { Route as Mafia911SeoFixesRouteImport } from './routes/mafia911.seo-fixes'
 import { Route as Mafia911StressTestRouteImport } from './routes/mafia911.stress-test'
 import { Route as ApiPublicBeaconLogRouteImport } from './routes/api/public/beacon-log'
 import { Route as ApiPublicBuildInfoRouteImport } from './routes/api/public/build-info'
@@ -210,6 +211,11 @@ const Mafia911SeoAuditsRoute = Mafia911SeoAuditsRouteImport.update({
   path: '/seo-audits',
   getParentRoute: () => Mafia911Route,
 } as any)
+const Mafia911SeoFixesRoute = Mafia911SeoFixesRouteImport.update({
+  id: '/seo-fixes',
+  path: '/seo-fixes',
+  getParentRoute: () => Mafia911Route,
+} as any)
 const Mafia911StressTestRoute = Mafia911StressTestRouteImport.update({
   id: '/stress-test',
   path: '/stress-test',
@@ -285,6 +291,7 @@ export interface FileRoutesByFullPath {
   '/mafia911/security-events': typeof Mafia911SecurityEventsRoute
   '/mafia911/security-summary': typeof Mafia911SecuritySummaryRoute
   '/mafia911/seo-audits': typeof Mafia911SeoAuditsRoute
+  '/mafia911/seo-fixes': typeof Mafia911SeoFixesRoute
   '/mafia911/stress-test': typeof Mafia911StressTestRoute
   '/api/public/beacon-log': typeof ApiPublicBeaconLogRoute
   '/api/public/build-info': typeof ApiPublicBuildInfoRoute
@@ -327,6 +334,7 @@ export interface FileRoutesByTo {
   '/mafia911/security-events': typeof Mafia911SecurityEventsRoute
   '/mafia911/security-summary': typeof Mafia911SecuritySummaryRoute
   '/mafia911/seo-audits': typeof Mafia911SeoAuditsRoute
+  '/mafia911/seo-fixes': typeof Mafia911SeoFixesRoute
   '/mafia911/stress-test': typeof Mafia911StressTestRoute
   '/api/public/beacon-log': typeof ApiPublicBeaconLogRoute
   '/api/public/build-info': typeof ApiPublicBuildInfoRoute
@@ -370,6 +378,7 @@ export interface FileRoutesById {
   '/mafia911/security-events': typeof Mafia911SecurityEventsRoute
   '/mafia911/security-summary': typeof Mafia911SecuritySummaryRoute
   '/mafia911/seo-audits': typeof Mafia911SeoAuditsRoute
+  '/mafia911/seo-fixes': typeof Mafia911SeoFixesRoute
   '/mafia911/stress-test': typeof Mafia911StressTestRoute
   '/api/public/beacon-log': typeof ApiPublicBeaconLogRoute
   '/api/public/build-info': typeof ApiPublicBuildInfoRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/mafia911/security-events'
     | '/mafia911/security-summary'
     | '/mafia911/seo-audits'
+    | '/mafia911/seo-fixes'
     | '/mafia911/stress-test'
     | '/api/public/beacon-log'
     | '/api/public/build-info'
@@ -456,6 +466,7 @@ export interface FileRouteTypes {
     | '/mafia911/security-events'
     | '/mafia911/security-summary'
     | '/mafia911/seo-audits'
+    | '/mafia911/seo-fixes'
     | '/mafia911/stress-test'
     | '/api/public/beacon-log'
     | '/api/public/build-info'
@@ -498,6 +509,7 @@ export interface FileRouteTypes {
     | '/mafia911/security-events'
     | '/mafia911/security-summary'
     | '/mafia911/seo-audits'
+    | '/mafia911/seo-fixes'
     | '/mafia911/stress-test'
     | '/api/public/beacon-log'
     | '/api/public/build-info'
@@ -757,6 +769,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Mafia911SeoAuditsRouteImport
       parentRoute: typeof Mafia911Route
     }
+    '/mafia911/seo-fixes': {
+      id: '/mafia911/seo-fixes'
+      path: '/seo-fixes'
+      fullPath: '/mafia911/seo-fixes'
+      preLoaderRoute: typeof Mafia911SeoFixesRouteImport
+      parentRoute: typeof Mafia911Route
+    }
     '/mafia911/stress-test': {
       id: '/mafia911/stress-test'
       path: '/stress-test'
@@ -836,6 +855,7 @@ interface Mafia911RouteChildren {
   Mafia911SecurityEventsRoute: typeof Mafia911SecurityEventsRoute
   Mafia911SecuritySummaryRoute: typeof Mafia911SecuritySummaryRoute
   Mafia911SeoAuditsRoute: typeof Mafia911SeoAuditsRoute
+  Mafia911SeoFixesRoute: typeof Mafia911SeoFixesRoute
   Mafia911StressTestRoute: typeof Mafia911StressTestRoute
 }
 
@@ -859,6 +879,7 @@ const Mafia911RouteChildren: Mafia911RouteChildren = {
   Mafia911SecurityEventsRoute: Mafia911SecurityEventsRoute,
   Mafia911SecuritySummaryRoute: Mafia911SecuritySummaryRoute,
   Mafia911SeoAuditsRoute: Mafia911SeoAuditsRoute,
+  Mafia911SeoFixesRoute: Mafia911SeoFixesRoute,
   Mafia911StressTestRoute: Mafia911StressTestRoute,
 }
 
