@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+- SEO AI fixes use createServerFn behind requireAdmin with the Lovable AI Gateway Responses API via AI SDK; keeps the AI key and prompt server-side.
