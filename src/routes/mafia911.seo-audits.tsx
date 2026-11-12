@@ -49,6 +49,9 @@ function SeoAuditsPage() {
             </p>
           </div>
           <div className="flex gap-2">
+            <Link to="/mafia911/seo-fixes" className="rounded-md border px-3 py-1.5 text-fs-xs hover:bg-accent">
+              إصلاحات بالذكاء الاصطناعي
+            </Link>
             <Link to="/mafia911" className="rounded-md border px-3 py-1.5 text-fs-xs hover:bg-accent">
               رجوع
             </Link>
