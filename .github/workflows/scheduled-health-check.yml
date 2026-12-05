@@ -40,7 +40,7 @@ jobs:
 
       # 2) جلب الكود
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # 3) إعداد Bun
       - name: Setup Bun
