@@ -22,7 +22,7 @@ jobs:
     steps:
       # 1) تنظيف الـ artifacts القديمة تلقائياً قبل أي رفع جديد
       - name: Clean up old artifacts (Auto-delete)
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const artifacts = await github.rest.actions.listArtifactsForRepo({
