@@ -59,7 +59,7 @@ jobs:
 
       - name: Comment preview URL on PR
         if: ${{ steps.deploy.outputs.url != '' }}
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v3
         with:
           header: preview-url
           message: |
@@ -72,7 +72,7 @@ jobs:
 
       - name: Note missing preview secrets
         if: ${{ secrets.CLOUDFLARE_API_TOKEN == '' }}
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v3
         with:
           header: preview-url
           message: |
