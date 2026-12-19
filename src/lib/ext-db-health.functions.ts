@@ -1,9 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
-import { isAdminSessionValid } from "@/lib/admin-auth.server";
 import { getDbSource, resolvePublicConfig } from "@/integrations/supabase-ext/source";
 
 export const getDbSourceInfoFn = createServerFn({ method: "GET" }).handler(async () => {
+  const { isAdminSessionValid } = await import("@/lib/admin-auth.server");
   if (!(await isAdminSessionValid())) throw new Error("Unauthorized");
   const source = getDbSource();
   let host: string | null = null;
@@ -35,6 +35,7 @@ function makeFetch(key: string): typeof fetch {
 
 export const testExtDbConnection = createServerFn({ method: "GET" }).handler(
   async () => {
+    const { isAdminSessionValid } = await import("@/lib/admin-auth.server");
     if (!(await isAdminSessionValid())) {
       throw new Error("Unauthorized");
     }

@@ -1,11 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import {
-  endAdminSession,
-  isAdminSessionValid,
-  requireAdmin,
-  startAdminSession,
-} from "./admin-auth-middleware";
+import { requireAdmin } from "./admin-auth-middleware";
 import {
   checkBackoffLimit,
   checkCooldown,
@@ -193,6 +188,7 @@ export const adminLoginFn = createServerFn({ method: "POST" })
     if (!stealth) {
       notifyAdminEventAsync(gate.ip, "success", "Admin signed in");
     }
+    const { startAdminSession } = await import("./admin-auth.server");
     await startAdminSession();
     // Cookie fallback for browsers that drop third-party cookies (preview iframe).
     const { mintAdminToken } = await import("./admin-token.server");
@@ -227,6 +223,7 @@ export const adminChangePasswordFn = createServerFn({ method: "POST" })
     await new Promise((r) => setTimeout(r, 250));
 
     // Must have a valid admin session cookie.
+    const { isAdminSessionValid } = await import("./admin-auth.server");
     const authed = await isAdminSessionValid();
     if (!authed) {
       const { logSecurityEvent } = await import("./security-audit.server");
@@ -351,6 +348,7 @@ export const adminChangePasswordFn = createServerFn({ method: "POST" })
 
 export const adminLogoutFn = createServerFn({ method: "POST" }).handler(
   async () => {
+    const { isAdminSessionValid, endAdminSession } = await import("./admin-auth.server");
     const wasAuthed = await isAdminSessionValid();
     await endAdminSession();
     if (wasAuthed) {
@@ -381,6 +379,7 @@ export const adminCheckFn = createServerFn({ method: "GET" }).handler(
     }
 
 
+    const { isAdminSessionValid } = await import("./admin-auth.server");
     const ok = await isAdminSessionValid();
     if (ok) adminIpGateReset("admin_check", gate.ip);
     return { authenticated: ok };

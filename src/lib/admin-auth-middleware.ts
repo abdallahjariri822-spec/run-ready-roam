@@ -3,24 +3,6 @@
 // extension) and is loaded lazily inside server-only callbacks/handlers.
 import { createMiddleware } from "@tanstack/react-start";
 
-// Re-export helpers as async wrappers that dynamic-import the server module
-// only when invoked (server-fn handler bodies are stripped from the client
-// bundle, so the dynamic import never reaches the client).
-export async function isAdminSessionValid(): Promise<boolean> {
-  const m = await import("./admin-auth.server");
-  return m.isAdminSessionValid();
-}
-
-export async function startAdminSession(): Promise<void> {
-  const m = await import("./admin-auth.server");
-  return m.startAdminSession();
-}
-
-export async function endAdminSession(): Promise<void> {
-  const m = await import("./admin-auth.server");
-  return m.endAdminSession();
-}
-
 /**
  * Middleware that gates a server function behind a valid admin session cookie.
  * On failure throws a 401 Response — handler never runs and no data is returned.
